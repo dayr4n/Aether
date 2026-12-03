@@ -5,6 +5,7 @@ from server.rules.process_ruler import ProcessesRuler
 from server.rules.ram_ruler import RAMRuler
 from server.rules.user_ruler import UsersRuler
 import time
+from server.services.telegram_notifier import send_alert
 class AgentManager:
 
     #Agent constructor , this only contains state info about the agents 
@@ -166,17 +167,43 @@ class AgentManager:
         engine.cheking(ip, agent.cpu, agent.processes, agent.ram, agent.users )
 
 #RUN FUNCTION TO SCAN WITH THE RULERS ALL THE AGENTS , DOING A FOR IN THE IP
+    # RUN FUNCTION TO SCAN WITH THE RULERS ALL THE AGENTS, DOING A FOR IN THE IP
     def runall(self): 
         cpu_rule = CPURuler()
         process_rule = ProcessesRuler()
         ram_rule = RAMRuler()
         user_rule = UsersRuler()
-        engine = CoreEngine(cpu_ruler=cpu_rule,process_ruler=process_rule,ram_ruler=ram_rule,user_ruler=user_rule)
-        while True :
+        engine = CoreEngine(cpu_ruler=cpu_rule, process_ruler=process_rule, ram_ruler=ram_rule, user_ruler=user_rule)
+        
+        while True:
             for ip in self.agents:
                 agent = self.get_agent(ip)
-                print ("---CHECKING AGENTS---")
-                engine.cheking(ip, agent.cpu, agent.processes, agent.ram, agent.users)
-                print ("---AGENTS CHECKED---")
-            time.sleep(4)
+                print("---CHECKING AGENTS---")
+                
+                findings = engine.cheking(ip, agent.cpu, agent.processes, agent.ram, agent.users)
+                
+                for finding in findings:
+                    target_ip = finding.ip 
+                    target_severity = finding.severity
+                    target_title = finding.title
+                    description = finding.description
+                    
+                    target_agent = self.get_agent(target_ip)
+                    target_agent_network = self.get_network(target_ip, "wlp0s20f3")
+                    target_agent_cpu = self.get_cpu(target_ip)
+                    target_agent_disk = self.get_disk(target_ip, "nvme0n1")
+
+                    # Llamada a send_alert con los nuevos campos incluidos
+                    send_alert(
+                        ip=target_ip,
+                        network=target_agent_network,
+                        cpu=target_agent_cpu,
+                        disk=target_agent_disk,
+                        severity=target_severity,
+                        title=target_title,
+                        description=description
+                    )
+                    
+            print("---AGENTS CHECKED---")
+            time.sleep(2)
 agent_manager = AgentManager()
