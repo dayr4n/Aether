@@ -43,7 +43,6 @@ Flujo de datos desde el nodo monitorizado hasta el panel de control y alertas:
 ```mermaid
 graph LR
     A[🖥️ Host / Agente psutil] -->|JSON / HTTPS| B(⚙️ API Collector Flask)
-    B --> C[(🗄️ PostgreSQL)]
     B --> D{🛡️ Motor de Reglas}
     D -->|Umbral Superado| E[📲 Alerta Telegram Bot]
     
