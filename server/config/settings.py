@@ -2,8 +2,8 @@
 
 
 #BOT CHAT ID 
-chatID = '7241128391'
+chatID = ''
 
 #BOT TOKEN 
 
-botTOKEN = '8936685865:AAHPQ8ydAaItkDY5dckkPADWm-iWMadEqU4'
+botTOKEN = ''
