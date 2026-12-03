@@ -10,7 +10,6 @@
   <p>
     <img src="https://img.shields.io/github/v/release/dayr4n/Aether?style=for-the-badge&color=8A2BE2&labelColor=0D1117" alt="Release" />
     <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white&labelColor=0D1117" alt="Python" />
-    <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0D1117" alt="PostgreSQL" />
     <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=0D1117" alt="Docker" />
     <img src="https://img.shields.io/github/license/dayr4n/Aether?style=for-the-badge&color=00BFFF&labelColor=0D1117" alt="License" />
   </p>
@@ -31,7 +30,6 @@
 **Aether** es una plataforma SIEM (Security Information and Event Management) modular diseñada para monitorizar infraestructura crítica sin la sobrecarga de recursos de las soluciones tradicionales. Combina agentes ligeros de telemetría con un motor de reglas configurable y alertas instantáneas.
 
 > [!IMPORTANT]
-> *(Nota para ti: En GitHub este bloque se verá como una alerta azul/morada oficial. En Obsidian se verá como un callout estándar. ¡Ambos lo soportan!)*
 > **Aether está optimizado para entornos Linux**, ejecutando recolección de métricas a bajo nivel con impacto mínimo en CPU y RAM.
 
 ---
